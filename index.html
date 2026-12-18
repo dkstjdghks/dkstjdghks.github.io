@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>안선생 아카이브</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@600;800&display=swap">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Pretendard', sans-serif; background: #fff; color: #111; line-height: 1.6; }
@@ -59,11 +57,11 @@
   .panel.r { background: radial-gradient(#111 1px, transparent 1.5px) 0 0/7px 7px; }
   .panel.r::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 55%; background: repeating-linear-gradient(100deg, #fff 0 14px, #111 14px 16px); -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
   .panel.r::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: repeating-linear-gradient(90deg, #fff 0 40px, #ddd 40px 41px); border-top: 2px solid #111; }
-  .shout { position: relative; z-index: 1; font-family: "Black Han Sans", "Pretendard", sans-serif; font-weight: 400; color: #111; letter-spacing: 1px; text-shadow: 0 0 6px #fff, 0 0 12px #fff, 0 0 18px #fff; }
+  .shout { position: relative; z-index: 1; font-weight: 900; color: #111; letter-spacing: -1px; text-shadow: 0 0 6px #fff, 0 0 12px #fff, 0 0 18px #fff; }
   .panel.l { display: flex; align-items: center; justify-content: center; min-height: 140px; }
   .panel.l .shout { font-size: 22px; padding: 10px 14px; white-space: nowrap; }
   .panel.r { display: flex; align-items: center; justify-content: center; min-height: 140px; }
-  .bubble { position: relative; z-index: 1; background: #fff; border: 2px solid #111; border-radius: 50%; padding: 18px 22px; font-family: "Gothic A1", "Pretendard", sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -.5px; line-height: 1.35; text-align: center; box-shadow: 0 0 0 6px #fff; }
+  .bubble { position: relative; z-index: 1; background: #fff; border: 2px solid #111; border-radius: 50%; padding: 18px 22px; font-size: 18px; font-weight: 800; letter-spacing: -.5px; line-height: 1.35; text-align: center; box-shadow: 0 0 0 6px #fff; }
   .panel.r .glow { position: absolute; z-index: 1; width: 260px; height: 260px; background: repeating-conic-gradient(#111 0 .8deg, transparent .8deg 15deg); -webkit-mask: radial-gradient(circle, transparent 38%, #000 40%, #000 46%, transparent 62%); mask: radial-gradient(circle, transparent 38%, #000 40%, #000 46%, transparent 62%); }
   .bubble::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 14px; height: 14px; background: #fff; border: 2px solid #111; border-radius: 50%; transform: translateX(-50%); }
   @media (min-width: 1280px) {
