@@ -55,7 +55,6 @@
   .panel { position: relative; overflow: hidden; border: 3px solid #111; background: #fff; }
   .panel.l::before { content: ""; position: absolute; inset: -50%; background: repeating-conic-gradient(from 0deg at 50% 50%, #111 0deg .7deg, transparent .7deg 5deg); -webkit-mask: radial-gradient(circle at 50% 50%, transparent 22%, #000 60%); mask: radial-gradient(circle at 50% 50%, transparent 22%, #000 60%); opacity: .85; }
   .panel.r { background: radial-gradient(#111 1px, transparent 1.5px) 0 0/7px 7px; }
-  .panel.r::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 55%; background: repeating-linear-gradient(100deg, #fff 0 14px, #111 14px 16px); -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
   .shout { position: relative; z-index: 1; font-weight: 900; color: #111; letter-spacing: -1px; text-shadow: 0 0 6px #fff, 0 0 12px #fff, 0 0 18px #fff; }
   .panel.l { display: flex; align-items: center; justify-content: center; min-height: 140px; }
   .panel.l .shout { font-size: 22px; padding: 10px 14px; white-space: nowrap; }
@@ -73,6 +72,7 @@
     .manga .panel { position: absolute; inset: 0; }
     .manga .panel.l .shout { font-size: var(--mf); line-height: 1.02; text-align: center; padding: 40px 26px; }
     .manga .panel.r { align-items: center; }
+    .manga .panel.r .glow { width: 210%; }
     .manga .bubble { display: block; border-radius: 50% / 45%; font-size: var(--mf); font-weight: 900; letter-spacing: -1px; line-height: 1.1; padding: calc(var(--mf) * .9) calc(var(--mf) * .45); }
     header, main, footer { position: relative; z-index: 1; background: #fff; }
   }
