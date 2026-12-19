@@ -61,18 +61,19 @@
   .panel.l { display: flex; align-items: center; justify-content: center; min-height: 140px; }
   .panel.l .shout { font-size: 22px; padding: 10px 14px; white-space: nowrap; }
   .panel.r { display: flex; align-items: center; justify-content: center; min-height: 140px; }
-  .bubble { position: relative; z-index: 1; background: #fff; border: 2px solid #111; border-radius: 50%; padding: 18px 22px; font-size: 18px; font-weight: 800; letter-spacing: -.5px; line-height: 1.35; text-align: center; box-shadow: 0 0 0 6px #fff; }
-  .panel.r .glow { position: absolute; z-index: 1; width: 260px; height: 260px; background: repeating-conic-gradient(#111 0 .8deg, transparent .8deg 15deg); -webkit-mask: radial-gradient(circle, transparent 38%, #000 40%, #000 46%, transparent 62%); mask: radial-gradient(circle, transparent 38%, #000 40%, #000 46%, transparent 62%); }
+  .bubble { display: block; position: relative; z-index: 1; background: #fff; border: 2px solid #111; border-radius: 50%; padding: 16px 20px; font-size: 20px; font-weight: 900; letter-spacing: -.5px; line-height: 1.35; text-align: center; box-shadow: 0 0 0 6px #fff; }
+  .bwrap { position: relative; z-index: 1; display: inline-block; }
+  .dots { display: block; letter-spacing: .12em; line-height: .8; }
+  .panel.r .glow { position: absolute; z-index: 0; left: 50%; top: 50%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); background: repeating-conic-gradient(#111 0 .8deg, transparent .8deg 15deg); -webkit-mask: radial-gradient(circle, transparent 38%, #000 40%, #000 46%, transparent 62%); mask: radial-gradient(circle, transparent 38%, #000 40%, #000 46%, transparent 62%); }
   .bubble::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 14px; height: 14px; background: #fff; border: 2px solid #111; border-radius: 50%; transform: translateX(-50%); }
   @media (min-width: 1280px) {
     .strip { display: none; }
-    .manga { display: block; position: fixed; top: 24px; bottom: 24px; width: calc((100vw - 880px) / 2 - 48px); max-width: 360px; z-index: 0; }
+    .manga { --mf: clamp(30px, (50vw - 488px) * .19, 64px); display: block; position: fixed; top: 24px; bottom: 24px; width: calc((100vw - 880px) / 2 - 48px); max-width: 360px; z-index: 0; }
     .manga.l { left: 24px; } .manga.r { right: 24px; }
     .manga .panel { position: absolute; inset: 0; }
-    .manga .panel.l .shout { font-size: 64px; line-height: 1.02; text-align: center; padding: 40px 26px; }
-    .manga .panel.r { align-items: flex-start; padding-top: 20vh; }
-    .manga .panel.r .glow { top: calc(20vh - 70px); width: 400px; height: 400px; }
-    .manga .bubble { border-radius: 50% / 45%; font-size: 28px; line-height: 1.4; padding: 56px 34px; }
+    .manga .panel.l .shout { font-size: var(--mf); line-height: 1.02; text-align: center; padding: 40px 26px; }
+    .manga .panel.r { align-items: center; }
+    .manga .bubble { display: block; border-radius: 50% / 45%; font-size: var(--mf); font-weight: 900; letter-spacing: -1px; line-height: 1.1; padding: calc(var(--mf) * .9) calc(var(--mf) * .45); }
     header, main, footer { position: relative; z-index: 1; background: #fff; }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -85,9 +86,9 @@
 </head>
 <body>
 <div class="manga l" aria-hidden="true"><div class="panel l"><span class="shout">안<br>선<br>생<br>님<br>…!!</span></div></div>
-<div class="manga r" aria-hidden="true"><div class="panel r"><span class="glow"></span><span class="bubble">과학이<br>하고<br>싶어요….</span></div></div>
+<div class="manga r" aria-hidden="true"><div class="panel r"><span class="bwrap"><span class="glow"></span><span class="bubble">과학이<br>하고<br>싶어요<span class="dots">….</span></span></span></div></div>
 <header>
-  <div class="strip" aria-hidden="true"><div class="panel l"><span class="shout">안선생님…!!</span></div><div class="panel r"><span class="glow"></span><span class="bubble">과학이 하고<br>싶어요…</span></div></div>
+  <div class="strip" aria-hidden="true"><div class="panel l"><span class="shout">안선생님…!!</span></div><div class="panel r"><span class="bwrap"><span class="glow"></span><span class="bubble">과학이 하고<br>싶어요….</span></span></div></div>
   <h1 onclick="go('')">안선생 아카이브</h1>
   <p>배운 내용을 언제든 다시 꺼내 보는 곳</p>
   <input class="search" id="search" placeholder="단원이나 자료 이름으로 찾기">
