@@ -167,6 +167,11 @@ const games = [
   { title: "안선생 과학 RPG", meta: "2D 탐험 학습 게임 · 프로토타입 · 휴대폰에서도 플레이", url: "science-rpg.html" }
 ];
 
+// 학습 교구 배너: 수업과 학급 운영에 쓰는 도구. 게임 위쪽에 보입니다.
+const tools = [
+  { title: "안선생의 자리 바꾸기", meta: "자리 뽑기 19가지 방법 · 실력 게임 · 랜덤 조 편성 · A4 배치표 출력", url: "seat-tool.html" }
+];
+
 const app = document.getElementById("app");
 const search = document.getElementById("search");
 
@@ -197,14 +202,16 @@ function renderHome() {
             <div class="meta">${c.units.length}개 단원${countItems(c) ? " · 자료 " + countItems(c) + "개" : ""}</div>
           </div>`).join("")}
       </div>
-    </section>`).join("") + gamesHTML(games);
+    </section>`).join("") + toolsHTML(tools) + gamesHTML(games);
 }
 
-function gamesHTML(list) {
+function bannerHTML(heading, list, goText) {
   if (!list.length) return "";
-  return `<section class="level"><h2>GAME · 과학 탐험 게임</h2><div class="game-list">${list.map(g => `
-    <a class="game-banner" href="${g.url}"><div><div class="name">${g.title}</div><div class="meta">${g.meta}</div></div><span class="go">시작하기 →</span></a>`).join("")}</div></section>`;
+  return `<section class="level"><h2>${heading}</h2><div class="game-list">${list.map(g => `
+    <a class="game-banner" href="${g.url}"><div><div class="name">${g.title}</div><div class="meta">${g.meta}</div></div><span class="go">${goText}</span></a>`).join("")}</div></section>`;
 }
+function toolsHTML(list) { return bannerHTML("TOOL · 학습 교구", list, "열기 →"); }
+function gamesHTML(list) { return bannerHTML("GAME · 과학 탐험 게임", list, "시작하기 →"); }
 
 function renderCourse(li, ci) {
   setTab("course");
@@ -232,6 +239,7 @@ function renderAll(keyword) {
     });
     if (sec) html += `<section class="level"><h2>${lv.level}</h2>${sec}</section>`;
   });
+  html += toolsHTML(tools.filter(t => !k || t.title.includes(k) || t.meta.includes(k) || "교구 도구".includes(k)));
   html += gamesHTML(games.filter(g => !k || g.title.includes(k) || "게임".includes(k)));
   app.innerHTML = html || `<p class="empty" style="margin-top:40px">찾는 내용이 없어요.</p>`;
 }
