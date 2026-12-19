@@ -425,7 +425,7 @@ textarea{min-height:180px;resize:vertical;line-height:1.5}
 .pad small{font-size:16px;font-weight:500;margin-top:8px}
 .pad.wait{background:#d9503a;color:#fff;border-color:#d9503a}
 .pad.go{background:#1f9d55;color:#fff;border-color:#1f9d55}
-.grab{cursor:grab;touch-action:none}.grab:active{cursor:grabbing}#lc{touch-action:none}
+.grab{cursor:grab;touch-action:none}#rSpin{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.grab:active{cursor:grabbing}#lc{touch-action:none}
 .gauge{height:12px;border:1px solid #111;margin-top:12px;max-width:360px}.gauge i{display:block;height:100%;width:0;background:#111}
 .km{display:block;font-size:18px;font-weight:600;margin-bottom:10px;color:#444}
 .tgt{border:2px solid #111;padding:30px 16px;text-align:center;cursor:pointer;user-select:none}
@@ -816,21 +816,24 @@ MS.ladder={name:'사다리',g:0,desc:'번호를 누르면 사다리를 타고 �
 
 /* 2. 룰렛 */
 function holdBtn(btn,fire){
-  /* 누르고 있는 동안 세기 막대가 차오르고, 손을 떼면 그 세기로 실행 */
-  let t0=0,raf=0,gauge=null;
-  const pw=()=>{const t=(performance.now()-t0)/1000;return .5-.5*Math.cos(Math.min(t,10)*Math.PI/1.1)};
-  btn.onpointerdown=e=>{if(btn.disabled||busy)return;e.preventDefault();btn.setPointerCapture?.(e.pointerId);t0=performance.now();gauge=btn.parentNode.parentNode.querySelector('.gauge i');
+  /* 누르고 있는 동안 세기 막대가 차올랐다 줄었다 하고, 손을 떼면 그 세기로 실행 (마우스·터치·Space 키) */
+  let t0=0,raf=0;const gauge=btn.closest('.split')?.querySelector('.gauge i');
+  const pw=()=>{const t=(performance.now()-t0)/1000;return .5-.5*Math.cos(t*Math.PI/1.1)};
+  const press=()=>{if(t0||btn.disabled||busy)return;t0=performance.now();btn.classList.add('on');
     const f=()=>{if(!t0)return;if(gauge)gauge.style.width=(pw()*100)+'%';raf=requestAnimationFrame(f)};f()};
-  const up=()=>{if(!t0)return;const p=pw(),held=performance.now()-t0;t0=0;cancelAnimationFrame(raf);fire(held<180?.35+Math.random()*.4:p)};
-  btn.onpointerup=up;btn.onpointercancel=()=>{t0=0;cancelAnimationFrame(raf)};
-  btn.onclick=e=>{if(e.detail===0)fire(.3+Math.random()*.6)};
+  const release=()=>{if(!t0)return;const p=pw(),held=performance.now()-t0;t0=0;cancelAnimationFrame(raf);btn.classList.remove('on');fire(held<180?.35+Math.random()*.4:p)};
+  btn.onpointerdown=e=>{e.preventDefault();try{btn.setPointerCapture(e.pointerId)}catch(_){}press()};
+  btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=release;
+  btn.oncontextmenu=e=>e.preventDefault();
+  btn.onclick=e=>{if(e.detail===0&&!t0)fire(.3+Math.random()*.6)};
+  return{press,release};
 }
 MS.roulette={name:'룰렛',g:0,desc:'원판을 마우스나 손가락으로 잡고 휙 돌리거나, 「돌리기」를 누르고 있다가 떼세요. 세게 돌릴수록 오래 돌아요. 위쪽 화살표에 멈춘 학생이 다음 등수예요.',ang:0,
   mount(el){
     el.innerHTML=`<div class="split"><div class="cvbox"><canvas id="rc" class="grab"></canvas></div><div><div class="big" id="rBig">원판을 잡고 돌려 보세요</div><div class="bar"><button id="rSpin" class="pri">누르고 있다가 떼기 (Space)</button><button id="rAuto">남은 학생 모두 자동</button><button id="rPos">시작 위치 섞기</button></div><div class="gauge"><i></i></div><p class="sm">세기 막대가 찼다 줄었다 해요. 원하는 세기에서 손을 떼세요.</p></div></div>`;
     this.S=Math.max(260,Math.min(500,(el.clientWidth||600)*(el.clientWidth>760?.55:1)-24));this.g=canvasFor($('rc'),this.S,this.S);
     this.ang=Math.random()*Math.PI*2;
-    holdBtn($('rSpin'),p=>this.spin(4+p*24));
+    this.hold=holdBtn($('rSpin'),p=>this.spin(8+p*22));
     $('rAuto').onclick=async()=>{const my=tok;while(my===tok&&remaining().length&&!busy)await this.spin(8+Math.random()*16)};
     $('rPos').onclick=()=>this.jumble();
     const cv=$('rc');let drag=null;
@@ -880,7 +883,8 @@ MS.roulette={name:'룰렛',g:0,desc:'원판을 마우스나 손가락으로 잡�
         const v=rem[win],i=pushNext(v);this.ang%=TAU;$('rBig').innerHTML=bigLabel(v,i);sfx.win();busy=false;this.draw();changed();res()}
     };requestAnimationFrame(step);
   })},
-  key(){this.spin(8+Math.random()*16)}
+  key(){this.hold?.press()},
+  keyup(){this.hold?.release()}
 };
 
 /* 3. 로또 추첨기 */
@@ -1752,6 +1756,7 @@ addEventListener('keydown',e=>{
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(!$('secret').hidden&&location.hash==='#'+a.dataset.v)closeSecret()}));
 
 /* ---------- 키보드 ---------- */
+addEventListener('keyup',e=>{if(e.code==='Space'&&st.mode==='pick'&&(location.hash.slice(1)||'seats')==='seats'){MS[st.method].keyup?.(e)}});
 addEventListener('keydown',e=>{
   const tag=document.activeElement?.tagName||'';if(/INPUT|TEXTAREA|SELECT/.test(tag)||e.ctrlKey||e.metaKey||e.altKey)return;
   const v=location.hash.slice(1)||'seats';
